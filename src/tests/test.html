@@ -1,0 +1,807 @@
+<div id="bgVid" class="w-full h-[890px] bg-blue-400 flex justify-center">
+      <div class="w-full h-full bg-[url('/img/')] bg-no-repeat bg-cover"></div>
+      <div
+        class="w-1/2 h-[300px] bg-amber-500 absolute top-[400px] flex flex-col items-center"
+      >
+        <div class="w-[70%] h-[110px] bg-green-300">
+          <img src="" alt="" />
+        </div>
+        <div class="w-full h-[110px] bg-green-500 text-center">
+          <p class="text-[20px] mt-4 "></p>
+        </div>
+        <div class="flex justify-center">
+          <a class="py-3 px-7 bg-cyan-300 text-[15px]" href="">Learn More</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full h-fit md:h-[100px]  bg-[#26272a]">
+        <div class="w-[95%] lg:w-[80%] md:h-full bg-amber-500 mx-auto flex flex-col items-center md:flex-row justify-center">
+          <div class=" md:w-[20%] md:h-full bg-blue-500 flex justify-center items-center">
+            <div class="w-[172px] h-10 md:w-[80%] md:h-[60%] mb-2 md:mb-0  bg-amber-700">
+              <img class="w-full h-full" src="../img/xbox_game_pass_white.svg" alt="">
+            </div>
+          </div>
+          <div class="w-full md:w-[50%] h-full bg-blue-700 text-[16px] text-center flex justify-center items-center">
+            <p>Play Call of Duty: Black Ops 7 on console, PC and cloud with Xbox Game Pass.†</p>
+          </div>
+            <div class="w-full md:w-[20%] h-full bg-blue-500 flex justify-center items-center">
+            
+              <a class="py-3 px-6 bg-[#107c10] text-[15px] text-[white]  shadow-[0px_4px_4px_0px_rgba(0,0,0,0.2)]" href="">Join Now</a>
+            </div>
+          
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <div class="w-full min-h-[880px] bg-amber-950 flex justify-center">
+        <div class="w-[60%] max-h-[880px] bg-amber-300">
+          <div class="w-full h-[50%] bg-blue-500">
+            <div class="w-full max-h-[340px] bg-fuchsia-500 relative ">
+              <div class="w-[60%] h-[55%] bg-blue-200 absolute left-0 bottom-[12%]  ">
+                <div class=" w-full h-[25%] bg-red-500"></div>
+                <div class=" w-full h-[25%] bg-red-500"></div>
+                <div class=" w-full h-[25%] bg-red-500"></div>
+                <div class=" w-full h-[25%] bg-red-500"></div>
+              </div>
+              <img class="w-full h-full object-contain" src="../img/COD-HP_Primary-Tout_S6_Desktop-LG.webp" alt="">
+              
+            </div>
+          </div>
+          <div class="w-full h-[50%] bg-blue-700 flex justify-between">
+            <div class="w-[47%] max-h-[340px] bg-emerald-700 relative">
+              <div class="w-[60%] h-[55%] bg-blue-200 absolute left-0 bottom-[12%]"></div>
+              <img class="w-full h-full object-contain" src="../img/COD-HP_Secondary-Tout_WZ_S6.webp" alt="">
+            </div>
+            <div class="w-[47%] max-h-[340px] bg-emerald-300 relative">
+              <div class="w-[60%] h-[55%] bg-blue-200 absolute left-0 bottom-[12%]"></div>
+              <img class="w-full h-full object-contain" src="../img/COD-HP_Secondary-Tout_WZ_The-Haunting.webp" alt="">
+              
+            </div>
+          </div>
+        </div>
+        <div class="w-[30%] h-full bg-amber-600"></div>
+      </div>
+
+
+
+
+      async function fetchMenu() {
+  try {
+    let data = await fetch("http://localhost:3001/menu");
+    let res = await data.json();
+    
+    let menuData = "";
+    res.forEach((element) => {
+      menuData += `
+        <li class="w-fit h-full">
+          <a class="text-[14px] font-[550] text-gray-800 leading-14 uppercase" 
+             href="${element.link}">
+            ${element.name}
+          </a>
+        </li>
+      `;
+    });
+    
+    
+    const menuDiv = document.createElement("div");
+    menuDiv.id = "men";
+    menuDiv.className = "max-xl:hidden xl:flex w-full  mx-auto justify-center bg-[#fafafa] absolute";
+    
+    const ul = document.createElement("ul");
+    ul.id = "ull";
+    ul.className = "w-[86%] mx-auto flex justify-around h-[50px] bg-amber-400 absolute top-5";
+    ul.innerHTML = menuData;
+    
+   
+    menuDiv.appendChild(ul);
+    
+    
+    const rootElement = document.querySelector("#root");
+    rootElement.appendChild(menuDiv);
+    
+  } catch (error) {
+    console.error("Error fetching menu:", error);
+  }
+}
+
+export default fetchMenu;
+<div
+              class="w-[100%] absolute bottom-[-2] left-0 -right-10 h-[1px] bg-linear-to-r from-gray-900 to-transparent"
+            ></div>
+
+
+
+            <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link href="./output.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../swiper/swiper-bundle.min.css" />
+    <link
+      rel="stylesheet"
+      href="../fontawesome-free-5.15.4-web/fontawesome-free-5.15.4-web/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="root">
+      <div class="w-full min-h-[880px] flex justify-center bg-[#26272a]">
+        <div class="w-[60%] flex flex-col mr-4">
+          <div class="w-full h-fit mb-[10%]">
+            <div class="w-full border border-gray-600 relative">
+              <div class="w-[70%] absolute left-[5%] bottom-[5%]">
+                <div class="w-full">
+                  <img src="${element.svg1}" alt="" />
+                </div>
+                <div class="w-full h-[25%]">
+                  <h1 class="text-[36px] font-extrabold text-[white]">
+                    ${element.title1}
+                  </h1>
+                </div>
+                <div class="w-full h-[25%]">
+                  <p class="text-[gray] font-semibold">${element.p1}</p>
+                </div>
+                <div class="w-full h-[25%] mt-2">
+                  <a class="text-[white] font-semibold"
+                    >${element.b1} <i class="fas fa-chevron-right"></i
+                  ></a>
+                </div>
+              </div>
+              <img
+                class="w-full h-full object-contain"
+                src="../img/COD-HP_Primary-Tout_S6_Desktop-LG.webp"
+                alt=""
+              />
+            </div>
+          </div>
+          <div class="w-full h-fit flex justify-between">
+            <div
+              class="w-[47%] max-h-[340px] bg-emerald-700 relative flex justify-center"
+            >
+              <div class="w-[85%] absolute left-[5%] bottom-[12%]">
+                <div class=" ">
+                  <p class="text-[white] font-semibold">${element.p3}</p>
+                </div>
+                <div class="w-full">
+                  <h1 class="text-[30px] font-extrabold text-[white]">
+                    ${element.title3}
+                  </h1>
+                </div>
+
+                <div class="w-full">
+                  <a class="text-[white] text-[12px] font-semibold"
+                    >${element.b3} <i class="fas fa-chevron-right"></i
+                  ></a>
+                </div>
+              </div>
+              <img
+                class="w-full h-full object-cover"
+                src="../img/COD-HP_Secondary-Tout_WZ_S6.webp"
+                alt=""
+              />
+            </div>
+            <div class="w-[47%] max-h-[340px] relative">
+              <div class="w-[85%] absolute left-[5%] bottom-[12%]">
+                <div class=" ">
+                  <p class="text-[white] font-semibold">${element.p2}</p>
+                </div>
+                <div class="w-full">
+                  <h1 class="text-[30px] font-extrabold text-[white]">
+                    ${element.title2}
+                  </h1>
+                </div>
+
+                <div class="w-full">
+                  <a class="text-[white] text-[12px] font-semibold"
+                    >${element.b2} <i class="fas fa-chevron-right"></i
+                  ></a>
+                </div>
+              </div>
+              <img
+                class="w-full h-full object-cover"
+                src="../img/COD-HP_Secondary-Tout_WZ_The-Haunting.webp"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+        <div class="w-[29%]  ml-4">
+          <div class="w-full h-fit text-start relative">
+            <a class="text-[52px] font-extrabold text-[white]">News</a>
+            <div
+              class="w-full absolute bottom-[-2] left-0 -right-10 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+          </div>
+          <div class="w-full h-[40%]">
+            <div class="w-full h-[70%] border border-gray-600">
+              <img
+                class="w-full h-full object-cover "
+                src="../img/BO7-SEASON-01-ANNOUNCEMENT-TOUT (1).jpg"
+                alt=""
+              />
+            </div>
+            <div class="w-full h-[26%] relative">
+              <a class="text-[white] text-[28px] font-sans font-medium" href="">
+                Black Ops 7 Season 01: Complete Intel
+              </a>
+              <a
+                class="py-0.5 px-2 bg-gray-400 text-[12px] absolute left-[1%] bottom-[-17%]"
+                href=""
+                >BO7</a
+              >
+              <a
+                class="py-0.5 px-2 bg-gray-400 text-[12px] absolute left-[12.5%] bottom-[-17%]"
+                href=""
+              >
+                WZ</a
+              >
+              <span
+                class="font-bold text-[white] text-[12px] absolute right-[4%] bottom-[-15%]"
+                >7 days ago</span
+              >
+            </div>
+          </div>
+          <div class="w-full h-[40%] flex flex-col justify-around">
+            <div class="w-full h-[25%] flex justify-around">
+              <div class="w-[30%] h-full">
+                <img
+                  class="w-full h-full object-contain"
+                  src="../img/BO7-ANTI-TOX-TOUT.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="w-[60%] h-full relative">
+                <a class="text-[16px] text-white" href="">
+                  Call of Duty brings new and returning accessibility
+                  settings...
+                </a>
+                <a class="py-0.5 px-2 bg-gray-400 text-[12px]" href=""> WZ</a>
+                <span class="font-bold text-[#d4caca] text-[12px]"
+                  >7 days ago</span
+                >
+                <div
+              class="w-[160%] absolute bottom-[-15%] left-[-60%] -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+                <div
+              class="w-[160%] absolute top-[-2%] left-[-60%] -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+              </div>
+            </div>
+            <div class="w-full h-[25%] flex justify-around">
+              <div class="w-[30%] h-full relative">
+               
+                <img
+                  class="w-full h-full object-contain"
+                  src="../img/BO7-LAUNCH-TOUT.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="w-[60%] h-full relative">
+                <a class="text-[16px] text-white" href="">
+                  Call of Duty brings new and returning accessibility
+                  settings...
+                </a>
+                <a class="py-0.5 px-2 bg-gray-400 text-[12px]" href=""> WZ</a>
+                <span class="font-bold text-[#d4caca] text-[12px]"
+                  >7 days ago</span
+                >
+                  <div
+              class="w-[160%] absolute bottom-[-15%] left-[-60%] -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+              </div>
+            </div>
+            <div class="w-full h-[25%] flex justify-around">
+              <div class="w-[30%] h-full">
+                <img
+                  class="w-full h-full object-contain"
+                  src="../img/COD-BO7-ACC-FEAT-TOUT.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="w-[60%] h-full">
+                <a class="text-[16px] text-white" href="">
+                  Call of Duty brings new and returning accessibility
+                  settings...
+                </a>
+                <a class="py-0.5 px-2 bg-gray-400 text-[12px]" href=""> WZ</a>
+                <span class="font-bold text-[#d4caca] text-[12px]"
+                  >7 days ago</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="w-full h-[10%]  flex justify-center items-center relative">
+            <a class="py-2 px-5  text-white font-medium border border-gray-400 bg-[#26272a]" href="">Get More News</a>
+                <div
+              class="w-[32%] absolute bottom-[50%] right-0 h-px bg-linear-to-l from-gray-400 to-transparent"
+            ></div>
+                <div
+              class="w-[32%] absolute bottom-[50%] left-0 -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="../main.js"></script>
+    <script src="../swiper/swiper-bundle.min.js"></script>
+  </body>
+</html>
+
+
+
+
+ <div class="w-[29%]  ml-4">
+          <div class="w-full h-fit text-start relative">
+            <a class="text-[52px] font-extrabold text-[white]">News</a>
+            <div
+              class="w-full absolute bottom-[-2] left-0 -right-10 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+          </div>
+          <div class="w-full h-[40%]">
+            <div class="w-full h-[70%] border border-gray-600">
+              <img
+                class="w-full h-full object-cover "
+                src="../img/BO7-SEASON-01-ANNOUNCEMENT-TOUT (1).jpg"
+                alt=""
+              />
+            </div>
+            <div class="w-full h-[26%] relative">
+              <a class="text-[white] text-[28px] font-sans font-medium" href="">
+                Black Ops 7 Season 01: Complete Intel
+              </a>
+              <a
+                class="py-0.5 px-2 bg-gray-400 text-[12px] absolute left-[1%] bottom-[-17%]"
+                href=""
+                >BO7</a
+              >
+              <a
+                class="py-0.5 px-2 bg-gray-400 text-[12px] absolute left-[12.5%] bottom-[-17%]"
+                href=""
+              >
+                WZ</a
+              >
+              <span
+                class="font-bold text-[white] text-[12px] absolute right-[4%] bottom-[-15%]"
+                >7 days ago</span
+              >
+            </div>
+          </div>
+          <div class="w-full h-[40%] flex flex-col justify-around">
+            <div class="w-full h-[25%] flex justify-around">
+              <div class="w-[30%] h-full">
+                <img
+                  class="w-full h-full object-contain"
+                  src="../img/BO7-ANTI-TOX-TOUT.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="w-[60%] h-full relative">
+                <a class="text-[16px] text-white" href="">
+                  Call of Duty brings new and returning accessibility
+                  settings...
+                </a>
+                <a class="py-0.5 px-2 bg-gray-400 text-[12px]" href=""> WZ</a>
+                <span class="font-bold text-[#d4caca] text-[12px]"
+                  >7 days ago</span
+                >
+                <div
+              class="w-[160%] absolute bottom-[-15%] left-[-60%] -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+                <div
+              class="w-[160%] absolute top-[-2%] left-[-60%] -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+              </div>
+            </div>
+            <div class="w-full h-[25%] flex justify-around">
+              <div class="w-[30%] h-full relative">
+               
+                <img
+                  class="w-full h-full object-contain"
+                  src="../img/BO7-LAUNCH-TOUT.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="w-[60%] h-full relative">
+                <a class="text-[16px] text-white" href="">
+                  Call of Duty brings new and returning accessibility
+                  settings...
+                </a>
+                <a class="py-0.5 px-2 bg-gray-400 text-[12px]" href=""> WZ</a>
+                <span class="font-bold text-[#d4caca] text-[12px]"
+                  >7 days ago</span
+                >
+                  <div
+              class="w-[160%] absolute bottom-[-15%] left-[-60%] -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+              </div>
+            </div>
+            <div class="w-full h-[25%] flex justify-around">
+              <div class="w-[30%] h-full">
+                <img
+                  class="w-full h-full object-contain"
+                  src="../img/COD-BO7-ACC-FEAT-TOUT.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="w-[60%] h-full">
+                <a class="text-[16px] text-white" href="">
+                  Call of Duty brings new and returning accessibility
+                  settings...
+                </a>
+                <a class="py-0.5 px-2 bg-gray-400 text-[12px]" href=""> WZ</a>
+                <span class="font-bold text-[#d4caca] text-[12px]"
+                  >7 days ago</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="w-full h-[10%]  flex justify-center items-center relative">
+            <a class="py-2 px-5  text-white font-medium border border-gray-400 bg-[#26272a]" href="">Get More News</a>
+                <div
+              class="w-[32%] absolute bottom-[50%] right-0 h-px bg-linear-to-l from-gray-400 to-transparent"
+            ></div>
+                <div
+              class="w-[32%] absolute bottom-[50%] left-0 -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        async function cards() {
+  try {
+    let data = await fetch("http://localhost:3001/cards");
+    let res = await data.json();
+
+    let cardsData = "";
+    const element = res[0];
+    const news = element.news || [];
+    
+    const newsItem = news[0];
+    let newsHTML=`
+    <div class="w-[29%]  ml-4">
+          <div class="w-full h-fit text-start relative">
+            <a class="text-[52px] font-extrabold text-[white]">News</a>
+            <div
+              class="w-full absolute bottom-[-2] left-0 -right-10 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+          </div>
+          <div class="w-full h-[40%]">
+            <div class="w-full h-[70%] border border-gray-600">
+              <img
+                class="w-full h-full object-cover "
+                src="../img/BO7-SEASON-01-ANNOUNCEMENT-TOUT (1).jpg"
+                alt=""
+              />
+            </div>
+            <div class="w-full h-[26%] relative">
+              <a class="text-[white] text-[28px] font-sans font-medium" href="">
+                Black Ops 7 Season 01: Complete Intel
+              </a>
+              <a
+                class="py-0.5 px-2 bg-gray-400 text-[12px] absolute left-[1%] bottom-[-17%]"
+                href=""
+                >BO7</a
+              >
+              <a
+                class="py-0.5 px-2 bg-gray-400 text-[12px] absolute left-[12.5%] bottom-[-17%]"
+                href=""
+              >
+                WZ</a
+              >
+              <span
+                class="font-bold text-[white] text-[12px] absolute right-[4%] bottom-[-15%]"
+                >7 days ago</span
+              >
+            </div>
+          </div>
+          <div class="w-full h-[40%] flex flex-col justify-around">
+            <div class="w-full h-[25%] flex justify-around">
+              <div class="w-[30%] h-full">
+                <img
+                  class="w-full h-full object-contain"
+                  src="../img/BO7-ANTI-TOX-TOUT.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="w-[60%] h-full relative">
+                <a class="text-[16px] text-white" href="">
+                  Call of Duty brings new and returning accessibility
+                  settings...
+                </a>
+                <a class="py-0.5 px-2 bg-gray-400 text-[12px]" href=""> WZ</a>
+                <span class="font-bold text-[#d4caca] text-[12px]"
+                  >7 days ago</span
+                >
+                <div
+              class="w-[160%] absolute bottom-[-15%] left-[-60%] -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+                <div
+              class="w-[160%] absolute top-[-2%] left-[-60%] -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+              </div>
+            </div>
+            <div class="w-full h-[25%] flex justify-around">
+              <div class="w-[30%] h-full relative">
+               
+                <img
+                  class="w-full h-full object-contain"
+                  src="../img/BO7-LAUNCH-TOUT.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="w-[60%] h-full relative">
+                <a class="text-[16px] text-white" href="">
+                  Call of Duty brings new and returning accessibility
+                  settings...
+                </a>
+                <a class="py-0.5 px-2 bg-gray-400 text-[12px]" href=""> WZ</a>
+                <span class="font-bold text-[#d4caca] text-[12px]"
+                  >7 days ago</span
+                >
+                  <div
+              class="w-[160%] absolute bottom-[-15%] left-[-60%] -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+              </div>
+            </div>
+            <div class="w-full h-[25%] flex justify-around">
+              <div class="w-[30%] h-full">
+                <img
+                  class="w-full h-full object-contain"
+                  src="../img/COD-BO7-ACC-FEAT-TOUT.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="w-[60%] h-full">
+                <a class="text-[16px] text-white" href="">
+                  Call of Duty brings new and returning accessibility
+                  settings...
+                </a>
+                <a class="py-0.5 px-2 bg-gray-400 text-[12px]" href=""> WZ</a>
+                <span class="font-bold text-[#d4caca] text-[12px]"
+                  >7 days ago</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="w-full h-[10%]  flex justify-center items-center relative">
+            <a class="py-2 px-5  text-white font-medium border border-gray-400 bg-[#26272a]" href="">Get More News</a>
+                <div
+              class="w-[32%] absolute bottom-[50%] right-0 h-px bg-linear-to-l from-gray-400 to-transparent"
+            ></div>
+                <div
+              class="w-[32%] absolute bottom-[50%] left-0 -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+          </div>
+        </div>
+    `
+    cardsData += `
+       <div class="w-[60%] min-h-[750px] flex flex-col justify-around ">
+          <div class="w-full h-fit ">
+            <div class="w-full  relative  ">
+              <div class="w-[70%]   absolute left-[5%] bottom-[5%]  ">
+                <div class=" w-full  ">
+                <img src="${element.svg1}" alt="">
+                </div>
+                <div class=" w-full h-[25%] ">
+                <h1 class="text-[36px] font-extrabold text-[white]">${element.title1}</h1>
+                </div>
+                <div class=" w-full h-[25%] ">
+                <p class="text-[gray] font-semibold">${element.p1}</p>
+                </div>
+                <div class=" w-full h-[25%] mt-2 ">
+                <a class="text-[white] font-semibold">${element.b1} <i class="fas fa-chevron-right"></i></a>
+                </div>
+              </div>
+              <img class="w-full h-full object-contain" src="../img/COD-HP_Primary-Tout_S6_Desktop-LG.webp" alt="">
+              
+            </div>
+          </div>
+          <div class="w-full h-fit  flex justify-between">
+            <div class="w-[47%] max-h-[340px] bg-emerald-700 relative flex justify-center">
+              <div class=" w-[85%]  absolute left-[5%] bottom-[12%]">
+              <div class=" ">
+              <p class="text-[white] font-semibold">${element.p3}</p>
+              </div>
+              <div class="w-full ">
+              <h1 class="text-[30px] font-extrabold text-[white]">${element.title3}</h1>
+              </div>
+              
+              <div class="w-full ">
+              <a class="text-[white] text-[12px] font-semibold">${element.b3} <i class="fas fa-chevron-right"></i></a>
+              </div>
+              </div>
+              <img class="w-full h-full object-cover" src="../img/COD-HP_Secondary-Tout_WZ_S6.webp" alt="">
+            </div>
+            <div class="w-[47%] max-h-[340px]  relative">
+                 <div class=" w-[85%]  absolute left-[5%] bottom-[12%]">
+              <div class=" ">
+              <p class="text-[white] font-semibold">${element.p2}</p>
+              </div>
+              <div class="w-full ">
+              <h1 class="text-[30px] font-extrabold text-[white]">${element.title2}</h1>
+              </div>
+              
+              <div class="w-full ">
+              <a class="text-[white] text-[12px] font-semibold">${element.b2} <i class="fas fa-chevron-right"></i></a>
+              </div>
+              </div>
+              <img class="w-full h-full object-cover" src="../img/COD-HP_Secondary-Tout_WZ_The-Haunting.webp" alt="">
+              
+            </div>
+          </div>
+        </div>
+        ${newsHTML}
+     
+      `;
+
+    const cardsDiv = document.createElement("div");
+    cardsDiv.id = "cards";
+    cardsDiv.className =
+      "w-full min-h-[880px] flex justify-center bg-[#26272a]";
+
+    cardsDiv.innerHTML = cardsData;
+
+    const rootElement = document.querySelector("#root");
+    rootElement.appendChild(cardsDiv);
+  } catch (error) {
+    console.error("Error fetching menu:", error);
+  }
+}
+
+export default cards;
+
+
+<div class="w-[92%] mx-auto h-[1090px] sm:h-[1150px] lg:w-[32%] lg:h-auto lg:ml-4 ">
+          <div class="w-full h-[8%] sm:h-[10%] text-start relative">
+            <a class="text-[52px]   font-extrabold text-[white]">News</a>
+            <div
+              class="w-full absolute bottom-[12%] left-0 -right-10 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+          </div>
+          <div class="lg:w-full h-[40%] sm::h-[40%] lg:mt[15%]">
+            <div class="w-full  border border-gray-600">
+              <img
+                class="w-full h-full object-cover "
+                src="../img/BO7-SEASON-01-ANNOUNCEMENT-TOUT (1).jpg"
+                alt=""
+              />
+            </div>
+            <div class="w-full h-[26%] relative">
+              <a class="text-[white] text-[28px] font-sans font-medium" href="">
+                Black Ops 7 Season 01: Complete Intel
+              </a>
+              <a
+                class="py-0.5 px-2 bg-gray-400 text-[12px] absolute left-[1%] bottom-[5%] sm:bottom-[-17%]"
+                href=""
+                >BO7</a
+              >
+              <a
+                class="py-0.5 px-2 bg-gray-400 text-[12px] absolute left-[12%] lg:left-[12.5%] bottom-[5%] sm:bottom-[-17%]"
+                href=""
+              >
+                WZ</a
+              >
+              <span
+                class="font-bold text-[white] text-[12px] absolute right-[4%] bottom-[5%] sm:bottom-[-15%]"
+                >7 days ago</span
+              >
+            </div>
+          </div>
+          <div class="h-[40%] flex flex-col mt-10 lg:mt-0 justify-around lg:w-full lg:h-[40%] ">
+            <div class="w-full h-[25%] flex justify-around">
+              <div class="w-[30%] h-full">
+                <img
+                  class="w-full h-full object-cover lg:object-contain"
+                  src="../img/BO7-ANTI-TOX-TOUT.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="w-[60%] h-full relative">
+                <a class="text-[16px] text-white" href="">
+                  Call of Duty brings new and returning accessibility
+                  settings...
+                </a>
+                <a class="py-0.5 px-2 bg-gray-400 text-[12px]" href=""> WZ</a>
+                <span class="font-bold text-[#d4caca] text-[12px]"
+                  >7 days ago</span
+                >
+                <div
+              class="w-[160%] absolute bottom-[-15%] left-[-60%] -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            >
+          </div>
+                <div
+              class="w-[160%] absolute top-[-15%] lg:top-[-2%]  left-[-60%] -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            >
+          </div>
+              </div>
+            </div>
+            <div class="w-full h-[25%] flex justify-around">
+              <div class="w-[30%] h-full relative">
+               
+                <img
+                  class="w-full h-full object-cover lg:object-contain"
+                  src="../img/BO7-LAUNCH-TOUT.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="w-[60%] h-full relative">
+                <a class="text-[16px] text-white" href="">
+                  Call of Duty brings new and returning accessibility
+                  settings...
+                </a>
+                <a class="py-0.5 px-2 bg-gray-400 text-[12px]" href=""> WZ</a>
+                <span class="font-bold text-[#d4caca] text-[12px]"
+                  >7 days ago</span
+                >
+                  <div
+              class="w-[160%] absolute bottom-[-15%] left-[-60%] -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+              </div>
+            </div>
+            <div class="w-full h-[25%] flex justify-around">
+              <div class="w-[30%] h-full">
+                <img
+                  class="w-full h-full object-cover lg:object-contain"
+                  src="../img/COD-BO7-ACC-FEAT-TOUT.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="w-[60%] h-full">
+                <a class="text-[16px] text-white" href="">
+                  Call of Duty brings new and returning accessibility
+                  settings...
+                </a>
+                <a class="py-0.5 px-2 bg-gray-400 text-[12px]" href=""> WZ</a>
+                <span class="font-bold text-[#d4caca] text-[12px]"
+                  >7 days ago</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="w-full h-[10%]  flex justify-center items-center relative">
+            <a class="py-2 px-5  text-white font-medium border border-gray-400 bg-[#26272a]" href="">Get More News</a>
+                <div
+              class="w-[32%] absolute bottom-[50%] right-0 h-px bg-linear-to-l from-gray-400 to-transparent"
+            ></div>
+                <div
+              class="w-[32%] absolute bottom-[50%] left-0 -right-20 h-px bg-linear-to-r from-gray-400 to-transparent"
+            ></div>
+          </div>
+        </div>
